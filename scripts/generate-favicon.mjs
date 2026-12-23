@@ -5,10 +5,10 @@ import sharp from 'sharp';
 
 const root = process.cwd();
 const publicDir = path.join(root, 'public');
-const src = path.join(publicDir, 'favicon-source.png');
+const src = path.join(root, 'scripts', 'favicon', 'source.png');
 
 if (!fs.existsSync(src)) {
-  console.error('Source icon not found at public/favicon-source.png');
+  console.error('Source icon not found at scripts/favicon/source.png');
   process.exit(1);
 }
 
