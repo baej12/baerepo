@@ -47,73 +47,45 @@ html {
     scroll-padding-top: var(--spacing-2xl);
 }
 
-/* Custom Cursor Styles */
+/* Custom cursor: the element tracks the pointer exactly, only the dot inside it animates. */
 .custom-cursor {
     position: fixed;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.8) 0%, rgba(139, 92, 246, 0.6) 50%, transparent 70%);
+    top: 0;
+    left: 0;
     pointer-events: none;
     z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: width 0.3s ease, height 0.3s ease, opacity 0.2s ease, background 0.5s ease, border-radius 0.3s ease, box-shadow 0.5s ease;
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 40px rgba(139, 92, 246, 0.4);
-    animation: pulse 2s ease-in-out infinite;
 }
 
-.custom-cursor.hover {
-    width: 40px;
-    height: 40px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, rgba(139, 92, 246, 0.3) 50%, transparent 70%);
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.8), 0 0 60px rgba(139, 92, 246, 0.6);
+.custom-cursor::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background: var(--color-primary);
+    transition: transform 100ms ease-out, background-color 100ms ease-out;
 }
 
-.custom-cursor.click {
-    width: 15px;
-    height: 15px;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.9) 0%, rgba(168, 85, 247, 0.7) 50%, transparent 70%);
-    box-shadow: 0 0 25px rgba(139, 92, 246, 0.8), 0 0 50px rgba(168, 85, 247, 0.6);
-    animation: clickPulse 0.3s ease-out;
-    transition: width 0.15s ease, height 0.15s ease, background 0.15s ease, box-shadow 0.15s ease !important;
+.custom-cursor.hover::before {
+    transform: scale(2.2);
+    background: transparent;
+    border-width: 1px;
+}
+
+.custom-cursor.click::before {
+    transform: scale(0.75);
+    background: var(--color-primary);
 }
 
 .custom-cursor.cursor-hidden {
-    opacity: 0 !important;
-    width: 0 !important;
-    height: 0 !important;
-    box-shadow: none !important;
-}
-
-.cursor-trail {
-    position: fixed;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    animation: fadeOut 0.6s ease-out forwards;
-}
-
-.edge-particle {
-    position: fixed;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(59, 130, 246, 1) 0%, rgba(139, 92, 246, 0.8) 50%, transparent 70%);
-    pointer-events: none;
-    z-index: 9997;
-    animation: particleSplash 0.8s ease-out forwards;
-    box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+    display: none;
 }
 
 /* Touch devices and reduced motion: keep the native cursor and hide custom cursor visuals */
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-    .custom-cursor,
-    .cursor-trail,
-    .edge-particle { display: none !important; }
+    .custom-cursor { display: none !important; }
 }
 
 /* Desktop: hide the native OS cursor when using the custom cursor visuals.
@@ -124,37 +96,6 @@ html {
     /* Keep OS cursor hidden even over interactive controls */
     a, button, input, textarea, select, label, summary, .page-navigator, .NavBar-Items-Item {
         cursor: none !important;
-    }
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
-}
-
-@keyframes clickPulse {
-    0% { 
-        transform: translate(-50%, -50%) scale(1);
-    }
-    50% { 
-        transform: translate(-50%, -50%) scale(0.8);
-    }
-    100% { 
-        transform: translate(-50%, -50%) scale(1);
-    }
-}
-
-@keyframes fadeOut {
-    to {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.5);
-    }
-}
-
-@keyframes particleSplash {
-    to {
-        opacity: 0;
-        transform: translate(var(--tx, 0), var(--ty, 0)) scale(0);
     }
 }
 
@@ -792,9 +733,7 @@ body.resume-captcha-open {
     background: var(--resume-captcha-page-bg);
 }
 
-body.resume-captcha-open .custom-cursor,
-body.resume-captcha-open .cursor-trail,
-body.resume-captcha-open .edge-particle {
+body.resume-captcha-open .custom-cursor {
     display: none !important;
 }
 

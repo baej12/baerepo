@@ -283,9 +283,7 @@ html body.pdf-open, body.pdf-open, body.pdf-open .App, body.pdf-open .mainpage {
 }
 
 /* While the PDF viewer is open, hide the site's custom cursor visuals so the OS cursor is the only pointer shown. */
-body.pdf-open .custom-cursor,
-body.pdf-open .cursor-trail,
-body.pdf-open .edge-particle {
+body.pdf-open .custom-cursor {
     display: none !important;
 }
 
