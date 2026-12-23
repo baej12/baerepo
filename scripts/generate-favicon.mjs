@@ -5,16 +5,16 @@ import sharp from 'sharp';
 
 const root = process.cwd();
 const publicDir = path.join(root, 'public');
-const src = path.join(root, 'scripts', 'favicon', 'source.png');
+const sourceDir = path.join(root, 'scripts', 'favicon');
+const BACKGROUND = '#10292e';
 
-if (!fs.existsSync(src)) {
-  console.error('Source icon not found at scripts/favicon/source.png');
-  process.exit(1);
-}
-
-const outPng = async (size, filename) => {
+const outPng = async (size, filename, { source = 'icon.svg', square = false } = {}) => {
   const outPath = path.join(publicDir, filename);
-  await sharp(src).resize(size, size, { fit: 'cover' }).png().toFile(outPath);
+  const { width } = await sharp(path.join(sourceDir, source)).metadata();
+  let image = sharp(path.join(sourceDir, source), { density: (72 * size) / width }).resize(size, size);
+  // Phones round the corners themselves and show transparent ones as black or white.
+  if (square) image = image.flatten({ background: BACKGROUND });
+  await image.png().toFile(outPath);
   console.log('Wrote', outPath);
 };
 
@@ -42,12 +42,12 @@ const packIco = (images) => {
 const run = async () => {
   try {
     // Common web icon sizes
-    await outPng(16, 'favicon-16x16.png');
+    await outPng(16, 'favicon-16x16.png', { source: 'icon-16.svg' });
     await outPng(32, 'favicon-32x32.png');
     await outPng(48, 'favicon-48x48.png');
-    await outPng(180, 'apple-touch-icon.png');
-    await outPng(192, 'android-chrome-192x192.png');
-    await outPng(512, 'android-chrome-512x512.png');
+    await outPng(180, 'apple-touch-icon.png', { square: true });
+    await outPng(192, 'android-chrome-192x192.png', { square: true });
+    await outPng(512, 'android-chrome-512x512.png', { square: true });
 
     // Generate ICO from 16/32/48 PNGs using buffers
     const images = [16, 32, 48].map((size) => ({
