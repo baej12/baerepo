@@ -1,0 +1,14 @@
+.not-found {
+  position: relative;
+  margin: auto;
+  padding: 2rem;
+  color: #ffffff;
+}
+
+.not-found p {
+  color: #e2e2e2;
+}
+
+.not-found a {
+  color: #60a5fa;
+}

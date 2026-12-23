@@ -4,7 +4,7 @@ A responsive React + TypeScript portfolio site with route-based pages, mobile-fr
 
 ## Features
 
-- Route-based experience with pages for Home, About, Services, Contact, and History
+- Single home page (About, Experience, Projects, Contact) plus a History map page
 - Animated route transitions between the Home and History experiences
 - Work history map with zoom/pan interactions and marker detail panels
 - Protected resume access using Cloudflare Turnstile and an Azure-backed resume URL endpoint

@@ -835,7 +835,7 @@ export const WorkHistoryMap = () => {
     <section className="work-history-map-section" id="map">
       <div className="map-header-row">
         <div className="map-heading-group">
-          <h2 className="section-heading">World Map</h2>
+          <h1 className="section-heading">World Map</h1>
           <p className="map-subtitle">
             Work locations plus any place I have visited or want to visit
           </p>
@@ -879,7 +879,7 @@ export const WorkHistoryMap = () => {
           <div className="map-footer">
             <div className="map-caption">
               <span className="map-caption-dot" />
-              <span>Click a marker for details · Add custom pins in mapPlaces.ts</span>
+              <span>Click a marker for details</span>
               <span className="map-utc-time">
                 {currentTime.getUTCHours().toString().padStart(2, '0')}
                 :{currentTime.getUTCMinutes().toString().padStart(2, '0')} UTC · {currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} local
@@ -963,7 +963,7 @@ export const WorkHistoryMap = () => {
                     <div className="popup-job">
                       <p className="popup-company">{activePin.kind.toUpperCase()} pin</p>
                       <p className="popup-desc-text">
-                        {activePin.note || 'Add note text in src/data/mapPlaces.ts to describe this place.'}
+                        {activePin.note || 'No notes for this place yet.'}
                       </p>
                     </div>
                   </div>
@@ -972,7 +972,7 @@ export const WorkHistoryMap = () => {
             ) : (
               <div className="history-details-empty">
                 <h3>Select a marker</h3>
-                <p>Click any marker to view details. You can add custom pins in src/data/mapPlaces.ts.</p>
+                <p>Click any marker on the map to see what I did there.</p>
               </div>
             )}
           </aside>

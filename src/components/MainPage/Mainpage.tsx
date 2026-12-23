@@ -1,11 +1,13 @@
 import './Mainpage.css';
 import { PdfViewer } from '../PdfViewer/PdfViewer';
 import { AboutSection } from '../AboutSection/AboutSection';
+import { ContactSection } from '../ContactSection/ContactSection';
 import { ExperienceSection } from '../ExperienceSection/ExperienceSection';
 import { ProjectsSection } from '../ProjectsSection/ProjectsSection';
 import React, { useEffect, useState, useRef } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { Link } from 'react-router-dom';
+import { openResume, warmResumeCaptcha } from '../../utils/resumeEvents';
 import { Job, Project, AboutContent, Profile } from '../../types/content';
 import jobsData from '../../data/jobs';
 import projectsData from '../../data/projects';
@@ -216,6 +218,7 @@ const DEFAULT_MOBILE_SECTIONS = [
     { id: 'about', label: 'About' },
     { id: 'experience', label: 'Experience' },
     { id: 'projects', label: 'Projects' },
+    { id: 'contact', label: 'Contact' },
 ];
 
 const Mainpage: React.FC = () => {
@@ -658,6 +661,13 @@ const Mainpage: React.FC = () => {
                 }
             }
 
+            // The last section can be too short to ever reach the header, so select it at the end of the page
+            const scroller = isWindow ? document.documentElement : (scrollContainer as HTMLElement);
+            const scrollTop = isWindow ? window.scrollY : scroller.scrollTop;
+            if (scrollTop > 0 && scrollTop + vh >= scroller.scrollHeight - 2) {
+                bestId = sectionEls[sectionEls.length - 1].id;
+            }
+
             // If a manual nav click just triggered a smooth scroll, avoid immediately
             // overriding the clicked active state until the target becomes noticeably visible
             if (manualScrollRef.current) {
@@ -860,6 +870,13 @@ const Mainpage: React.FC = () => {
                     <p className="header-tagline">
                         {profile.tagline}
                     </p>
+                    <div className="profile-links">
+                        <button type="button" className="text-link" onClick={openResume} onFocus={warmResumeCaptcha} onMouseEnter={warmResumeCaptcha}>
+                            Resume
+                        </button>
+                        <a className="text-link" href={profile.linkedInUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a className="text-link" href={profile.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
                 </header>
 
                 <nav className="nav-items" aria-label="Page navigation">
@@ -878,31 +895,17 @@ const Mainpage: React.FC = () => {
 
                 <div className="route-links" aria-label="Other pages">
                     <Link className="route-link history-route-link" to="/history">
-                        <span>Open history page</span>
+                        <span>Explore work history map</span>
                         <span className="route-link-icon" aria-hidden="true">↗</span>
                     </Link>
                 </div>
-
-                {/* <span style ={{position: "sticky", marginTop: "50vh"}}>
-                    <a href="https://www.linkedin.com/in/jhbbae/">
-                        <img src={liicon} width="42" height="42" style={{marginRight:'2rem'}} 
-                            alt = "go to linkedin profile"
-                            className = "soc-link"
-                        />
-                    </a>
-                    <a href="https://github.com/baej12">
-                        <img src={githubicon} width="42" height="42" style={{}}
-                            alt = "go to github profile"
-                            className = "soc-link"
-                        />
-                    </a>
-                </span> */}
             </div>
         </div>
         <div className="right-side">
             <AboutSection content={about} />
             <ExperienceSection jobs={jobs} />
             <ProjectsSection projects={projects} />
+            <ContactSection profile={profile} />
         </div>
         {showResumeCaptcha && createPortal((
             <div className="resume-captcha-overlay" role="dialog" aria-modal="true" aria-label="Resume access verification">
