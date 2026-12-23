@@ -273,8 +273,11 @@ export const WorkHistoryMap = () => {
       if (zoomAnimationFrameRef.current !== null) {
         window.cancelAnimationFrame(zoomAnimationFrameRef.current);
       }
-      if (wheelZoomAccumRef.current.timeoutId !== null) {
-        clearTimeout(wheelZoomAccumRef.current.timeoutId);
+      // The latest value is wanted here: this ref holds a timer id, not a DOM node.
+      // oxlint-disable-next-line react/exhaustive-deps
+      const { timeoutId } = wheelZoomAccumRef.current;
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
       }
     };
   }, []);
