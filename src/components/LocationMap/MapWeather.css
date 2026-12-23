@@ -1,0 +1,75 @@
+.map-weather {
+    --piece-a: #f4f1e4;
+    --piece-b: #c9d8d6;
+    --drift: 8px;
+    pointer-events: none;
+    shape-rendering: crispEdges;
+}
+
+.map-weather--spring {
+    --piece-a: #f5b3cf;
+    --piece-b: #d9729f;
+    --drift: 34px;
+}
+
+.map-weather--summer {
+    --piece-a: #f0dfb4;
+    --piece-b: #fff6d8;
+}
+
+.map-weather--fall {
+    --piece-a: #f2ab5c;
+    --piece-b: #c9582a;
+    --drift: -46px;
+}
+
+.map-weather-a {
+    fill: var(--piece-a);
+}
+
+.map-weather-b {
+    fill: var(--piece-b);
+}
+
+/* Moves in small steps, like a sprite in an old game. */
+.map-weather-piece {
+    animation: map-weather-fall linear infinite;
+    animation-timing-function: steps(60);
+}
+
+.map-weather--summer .map-weather-piece {
+    animation-name: map-weather-glint;
+    animation-timing-function: steps(8);
+}
+
+@keyframes map-weather-fall {
+    from {
+        transform: translate(0, -15px);
+    }
+
+    to {
+        transform: translate(var(--drift), 235px);
+    }
+}
+
+@keyframes map-weather-glint {
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .map-weather-piece,
+    .map-weather--summer .map-weather-piece {
+        animation: none;
+    }
+
+    .map-weather:not(.map-weather--summer) .map-weather-piece {
+        transform: translate(0, var(--rest));
+    }
+}

@@ -12,7 +12,7 @@
     margin-bottom: 0.5rem;
 }
 
-.location-map path {
+.location-map svg > path {
     fill: var(--color-land);
     transition: fill 150ms;
 }
@@ -29,7 +29,7 @@
     text-underline-offset: 0.25em;
 }
 
-.location-map:hover path {
+.location-map:hover svg > path {
     fill: var(--color-land-hover);
 }
 

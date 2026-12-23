@@ -2,7 +2,6 @@ import "./App.css";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { CustomCursor } from "./components/CustomCursor/CustomCursor";
-import { SeasonalBackdrop } from "./components/SeasonalBackdrop/SeasonalBackdrop";
 
 const loadMainpage = () => import("./components/MainPage/Mainpage");
 const loadHistory = () => import("./pages/History").then(module => ({ default: module.History }));
@@ -177,7 +176,6 @@ function AppRoutes() {
   return (
     <main className={`App${isHistoryRoute ? " history-route" : ""}`}>
       <CustomCursor />
-      {!isHistoryRoute && <SeasonalBackdrop />}
       {transitionStage !== "idle" && (
         <div className={`route-transition-veil is-${transitionStage}`} aria-hidden="true" />
       )}
