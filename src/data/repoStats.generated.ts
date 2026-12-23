@@ -15,11 +15,12 @@ export interface GeneratedRepoStats {
   htmlUrl: string;
   description: string | null;
   defaultBranch: string;
-  updatedAt: string | null;
   primaryLanguage: string | null;
   languages: string[];
   recentCommits: GeneratedRepoCommitStats[];
 }
+
+export const generatedAt = '2026-12-23';
 
 export const generatedRepoStats: GeneratedRepoStats[] = [
   {
@@ -27,7 +28,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/baerepo",
     "description": "This is the repository that hosts my website! ",
     "defaultBranch": "master",
-    "updatedAt": "2026-06-20T16:35:46Z",
     "primaryLanguage": "TypeScript",
     "languages": [
       "TypeScript",
@@ -37,28 +37,67 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     ],
     "recentCommits": [
       {
-        "sha": "dc30402",
-        "message": "Merge pull request #84 from baej12/automation/daily-repo-stats",
-        "date": "2026-06-20",
-        "additions": 18,
-        "deletions": 18,
+        "sha": "af63428",
+        "message": "Move the seasonal effect into the home page map",
+        "date": "2026-12-23",
+        "additions": 168,
+        "deletions": 656,
+        "changedFiles": 10
+      },
+      {
+        "sha": "8d2c7b7",
+        "message": "Redesign around a nautical chart theme",
+        "date": "2026-12-23",
+        "additions": 499,
+        "deletions": 1178,
+        "changedFiles": 22
+      },
+      {
+        "sha": "5b8c015",
+        "message": "Make the custom cursor follow the pointer exactly",
+        "date": "2026-12-23",
+        "additions": 43,
+        "deletions": 226,
+        "changedFiles": 3
+      }
+    ]
+  },
+  {
+    "name": "leetcode",
+    "htmlUrl": "https://github.com/baej12/leetcode",
+    "description": "A repository containing all of my LeetCode solutions",
+    "defaultBranch": "main",
+    "primaryLanguage": "C++",
+    "languages": [
+      "C++",
+      "Python",
+      "Shell",
+      "PowerShell"
+    ],
+    "recentCommits": [
+      {
+        "sha": "b41d54a",
+        "message": "Update gitignore. Solved 1800",
+        "date": "2026-02-28",
+        "additions": 109,
+        "deletions": 0,
+        "changedFiles": 2
+      },
+      {
+        "sha": "c29290c",
+        "message": "dq",
+        "date": "2026-02-28",
+        "additions": 125,
+        "deletions": 0,
         "changedFiles": 1
       },
       {
-        "sha": "6123b09",
-        "message": "chore: refresh generated repo stats",
-        "date": "2026-05-26",
-        "additions": 18,
-        "deletions": 18,
+        "sha": "ccf9642",
+        "message": "Solve problem 367: Valid Perfect Square",
+        "date": "2025-12-18",
+        "additions": 82,
+        "deletions": 0,
         "changedFiles": 1
-      },
-      {
-        "sha": "90d9f58",
-        "message": "Merge pull request #83 from baej12/codex-fix-mobile-theme-color",
-        "date": "2026-05-26",
-        "additions": 23,
-        "deletions": 3,
-        "changedFiles": 4
       }
     ]
   },
@@ -67,7 +106,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/budget_it",
     "description": null,
     "defaultBranch": "main",
-    "updatedAt": "2026-02-28T21:06:36Z",
     "primaryLanguage": "JavaScript",
     "languages": [
       "JavaScript",
@@ -102,51 +140,10 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     ]
   },
   {
-    "name": "leetcode",
-    "htmlUrl": "https://github.com/baej12/leetcode",
-    "description": "A repository containing all of my LeetCode solutions",
-    "defaultBranch": "main",
-    "updatedAt": "2026-02-28T20:46:42Z",
-    "primaryLanguage": "C++",
-    "languages": [
-      "C++",
-      "Python",
-      "Shell",
-      "PowerShell"
-    ],
-    "recentCommits": [
-      {
-        "sha": "b31b576",
-        "message": "Merge branch 'main' of https://github.com/baej12/leetcode",
-        "date": "2026-02-28",
-        "additions": 829,
-        "deletions": 0,
-        "changedFiles": 7
-      },
-      {
-        "sha": "b41d54a",
-        "message": "Update gitignore. Solved 1800",
-        "date": "2026-02-28",
-        "additions": 109,
-        "deletions": 0,
-        "changedFiles": 2
-      },
-      {
-        "sha": "c29290c",
-        "message": "dq",
-        "date": "2026-02-28",
-        "additions": 125,
-        "deletions": 0,
-        "changedFiles": 1
-      }
-    ]
-  },
-  {
     "name": "baej12",
     "htmlUrl": "https://github.com/baej12/baej12",
     "description": "Config files for my GitHub profile.",
     "defaultBranch": "main",
-    "updatedAt": "2025-12-18T22:32:45Z",
     "primaryLanguage": null,
     "languages": [],
     "recentCommits": [
@@ -181,7 +178,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/play-dl",
     "description": "Mainly used for Discord js Bots to play music.",
     "defaultBranch": "main",
-    "updatedAt": "2025-10-05T00:06:26Z",
     "primaryLanguage": "TypeScript",
     "languages": [
       "TypeScript"
@@ -204,9 +200,9 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
         "changedFiles": 5
       },
       {
-        "sha": "76c2373",
-        "message": "Merge pull request #354 from karyeet/album-isrc-sto-patch",
-        "date": "2023-07-12",
+        "sha": "58f79fc",
+        "message": "SimplifiedTrackObject from album does not have external_ids",
+        "date": "2023-07-09",
         "additions": 1,
         "deletions": 1,
         "changedFiles": 1
@@ -218,7 +214,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/loancalculator",
     "description": "Built a responsive loan calculator using React and TypeScript for quick financial insights. Enter loan amount, interest, and tenure to instantly compute monthly payments and total repayment, facilitating informed borrowing decisions.",
     "defaultBranch": "master",
-    "updatedAt": "2024-02-24T07:44:50Z",
     "primaryLanguage": "TypeScript",
     "languages": [
       "TypeScript",
@@ -241,7 +236,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/jpacman",
     "description": "Pacman-inspired game, for teaching reengineering purposes. (>= v9.0.0)",
     "defaultBranch": "master",
-    "updatedAt": "2022-09-12T21:17:54Z",
     "primaryLanguage": null,
     "languages": [
       "Java",
