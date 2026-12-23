@@ -67,6 +67,8 @@ To add custom non-job map pins, edit `src/data/mapPlaces.ts`.
 - `npm run build`: Type-check with TypeScript and create production build in `build/`
 - `npm run preview`: Preview the production build locally
 - `npm test`: Run tests with Vitest
+- `npm run lint`: Lint with Oxlint
+- `npm run test:e2e`: Run browser checks with Playwright (needs Chrome; set `BASE_URL` to test a running site)
 
 ## Build and Deployment
 
@@ -86,9 +88,11 @@ Then open [http://localhost:8080](http://localhost:8080).
 The workflow in `.github/workflows/build.yml` currently runs:
 
 - Install dependencies (`npm ci`)
+- Lint (`npm run lint`)
 - Type check and production build (`npm run build`)
 - Tests (`npm test -- --run`)
 - Dependency audit (`npm audit --audit-level=high`)
+- Docker image build, then browser checks against it (`npm run test:e2e`)
 
 ## Author
 
