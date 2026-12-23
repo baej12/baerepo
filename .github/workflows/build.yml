@@ -100,7 +100,7 @@ jobs:
         run: |
           docker build -t baerepo:ci .
           docker run -d --name site -p 8080:80 baerepo:ci
-          curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null http://localhost:8080
+          curl --fail --silent --retry 10 --retry-all-errors --retry-delay 1 -o /dev/null http://localhost:8080
 
       - name: Browser checks
         run: npm run test:e2e
