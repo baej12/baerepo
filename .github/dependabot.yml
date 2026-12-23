@@ -1,6 +1,5 @@
 version: 2
 updates:
-  # Enable version updates for npm dependencies
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
@@ -8,40 +7,42 @@ updates:
       day: "monday"
       time: "03:00"
     open-pull-requests-limit: 1
-    reviewers:
-      - "baej12"
-    
-    # Keep npm dependency updates in a single PR/branch so Dependabot updates the
-    # existing MR instead of opening separate patch/minor/major branches that can
-    # conflict with each other after one is merged.
+    # One PR for version updates and one for security fixes. Separate security PRs
+    # each fail the audit job because the other vulnerabilities are still present.
     groups:
       dependency-updates:
+        applies-to: version-updates
         patterns:
           - "*"
-        update-types:
-          - "patch"
-          - "minor"
-          - "major"
-    
-    # Rebase stale PRs automatically
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
     rebase-strategy: "auto"
-    
     pull-request-branch-name:
       separator: "/"
-    
-    # Configure commit message
     commit-message:
-      prefix: "chore(deps):"
+      prefix: "chore"
       include: "scope"
 
-  # Enable version updates for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 1
-    reviewers:
-      - "baej12"
+    groups:
+      actions:
+        patterns:
+          - "*"
     commit-message:
-      prefix: "ci:"
+      prefix: "ci"
+      include: "scope"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: "chore"
       include: "scope"

@@ -15,10 +15,9 @@ A responsive React + TypeScript portfolio site with route-based pages, mobile-fr
 ## Tech Stack
 
 - React 19
-- TypeScript 6
+- TypeScript 7
 - React Router 7
 - Vite 8
-- Axios
 - D3 Geo + TopoJSON (map rendering)
 - Cloudflare Turnstile
 - Azure Functions / Azure Blob Storage for protected resume delivery
@@ -87,8 +86,8 @@ Then open [http://localhost:8080](http://localhost:8080).
 The workflow in `.github/workflows/build.yml` currently runs:
 
 - Install dependencies (`npm ci`)
-- Type check (`npx tsc --noEmit`)
-- Production build (`npm run build`)
+- Type check and production build (`npm run build`)
+- Tests (`npm test -- --run`)
 - Dependency audit (`npm audit --audit-level=high`)
 
 ## Author

@@ -3,10 +3,10 @@ Place your desired favicon source image here and generate the production icons.
 Steps:
 
 1. Save your source PNG into `public/favicon-source.png` (recommended: square, >= 512x512)
-2. Install the generator dependencies:
+2. Install the project dependencies:
 
 ```bash
-npm install --save-dev sharp png-to-ico
+npm install
 ```
 
 3. Run the generator script:
