@@ -1,14 +1,12 @@
 import React from 'react';
 import { Job } from '../../types/content';
+import { openResume, warmResumeCaptcha } from '../../utils/resumeEvents';
 
 interface ExperienceSectionProps {
     jobs: Job[];
 }
 
 export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ jobs }) => {
-    const warmResumeCaptcha = () => window.dispatchEvent(new CustomEvent('warmResumeCaptcha'));
-    const openResume = () => window.dispatchEvent(new CustomEvent('openResume'));
-
     return (
         <section id="experience" className="experience-section" aria-labelledby="experience-heading">
             <h2 className="section-heading" id="experience-heading">Experience</h2>

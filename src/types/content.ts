@@ -24,6 +24,7 @@ export interface Project {
 export interface AboutContent {
   greeting: string;
   paragraphs: string[];
+  certifications: { name: string; url: string }[];
 }
 
 export interface Profile {
@@ -31,4 +32,6 @@ export interface Profile {
   title: string;
   tagline: string;
   resumeUrl: string;
+  linkedInUrl: string;
+  githubUrl: string;
 }

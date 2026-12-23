@@ -13,6 +13,7 @@ beforeEach(() => {
   }));
   vi.stubGlobal('scrollTo', () => {});
   Element.prototype.scrollTo = () => {};
+  Element.prototype.scrollIntoView = () => {};
 });
 
 afterEach(() => {
@@ -27,13 +28,20 @@ test('renders the home page', async () => {
 });
 
 test.each([
-  ['/about', /Computer Science/i],
-  ['/contact', /LinkedIn/i],
-  ['/services', /LinkedIn/i],
-])('renders %s', async (path, text) => {
+  ['/about', '#about'],
+  ['/contact', '#contact'],
+  ['/services', '#contact'],
+])('redirects %s to the home page', async (path, hash) => {
   window.history.pushState({}, '', path);
   render(<App />);
-  expect((await screen.findAllByText(text, {}, { timeout: 5000 })).length).toBeGreaterThan(0);
+  expect(await screen.findByRole('heading', { name: profile.name }, { timeout: 5000 })).toBeInTheDocument();
+  expect(window.location.pathname + window.location.hash).toBe('/' + hash);
+});
+
+test('shows a not found page for unknown addresses', async () => {
+  window.history.pushState({}, '', '/nope');
+  render(<App />);
+  expect(await screen.findByRole('heading', { name: 'Page not found' }, { timeout: 5000 })).toBeInTheDocument();
 });
 
 test('renders the history page', async () => {

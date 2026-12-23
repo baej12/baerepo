@@ -955,22 +955,30 @@ body.resume-captcha-open .mobile-section-nav {
     display: none !important;
 }
 
-/* Social Links (if uncommented) */
-.soc-link {
-    transition: all 200ms;
-    opacity: 0.7;
+.profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
 }
 
-.soc-link:hover,
-.soc-link:focus {
-    opacity: 1;
-    transform: translateY(-3px);
+.text-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #60a5fa;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
 }
 
-.soc-link:focus {
+.text-link:hover {
+    color: var(--color-text-primary);
+}
+
+.text-link:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 4px;
-    border-radius: 4px;
 }
 
 /* Strong overrides: ensure mobile stacking takes effect even if main rules load later */

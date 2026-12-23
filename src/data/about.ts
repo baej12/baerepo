@@ -9,6 +9,10 @@ const aboutData: AboutContent = {
     "Currently, I am **Software Engineer at Huntington Ingalls Industries**, converted from a prior contract at Insight Global, where I'm building performant, user-friendly web applications.",
     "I love solving hard problems, learning quickly, and shipping polished, accessible experiences.",
   ],
+  certifications: [
+    { name: 'AWS Academy Cloud Foundations', url: 'https://www.credly.com/badges/0584e437-8be0-4f39-acf4-ff0830cc995f' },
+    { name: 'AWS Academy Machine Learning Foundations', url: 'https://www.credly.com/badges/be28c4a6-d979-4014-98e6-e72a3ea95d1e' },
+  ],
 };
 
 export default aboutData;

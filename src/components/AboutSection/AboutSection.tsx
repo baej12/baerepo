@@ -19,6 +19,15 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ content }) => {
                         {parseMarkdownBold(paragraph)}
                     </p>
                 ))}
+                <p>
+                    Certifications:{' '}
+                    {content.certifications.map((certification, index) => (
+                        <React.Fragment key={certification.url}>
+                            {index > 0 && ', '}
+                            <a className="text-link" href={certification.url} target="_blank" rel="noopener noreferrer">{certification.name}</a>
+                        </React.Fragment>
+                    ))}
+                </p>
             </div>
         </section>
     );

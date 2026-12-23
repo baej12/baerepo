@@ -1,6 +1,6 @@
 import "./App.css";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { CustomCursor } from "./components/CustomCursor/CustomCursor";
 import { SeasonalBackdrop } from "./components/SeasonalBackdrop/SeasonalBackdrop";
 
@@ -8,10 +8,8 @@ const loadMainpage = () => import("./components/MainPage/Mainpage");
 const loadHistory = () => import("./pages/History").then(module => ({ default: module.History }));
 
 const Mainpage = lazy(loadMainpage);
-const About = lazy(() => import("./pages/About").then(module => ({ default: module.About })));
-const Services = lazy(() => import("./pages/Services").then(module => ({ default: module.Services })));
-const Contact = lazy(() => import("./pages/Contact").then(module => ({ default: module.Contact })));
 const History = lazy(loadHistory);
+const NotFound = lazy(() => import("./pages/NotFound").then(module => ({ default: module.NotFound })));
 
 const EXIT_TRANSITION_MS = 160;
 const ENTER_TRANSITION_MS = 260;
@@ -192,10 +190,12 @@ function AppRoutes() {
         <Suspense fallback={transitionStage === "idle" && !isAnimatedRoutePending ? <RouteLoadingFallback setIsRouteLoading={setIsRouteLoading} /> : null}>
           <Routes location={displayLocation}>
             <Route path="/" element={<Mainpage />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/services" element={<Services />} />
             <Route path="/history" element={<History />} />
-            <Route path="/contact" element={<Contact />} />
+            {/* Former standalone pages; their content now lives on the home page. */}
+            <Route path="/about" element={<Navigate to="/#about" replace />} />
+            <Route path="/services" element={<Navigate to="/#contact" replace />} />
+            <Route path="/contact" element={<Navigate to="/#contact" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </div>
