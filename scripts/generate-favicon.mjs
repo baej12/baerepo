@@ -2,7 +2,6 @@
 import fs from 'fs';
 import path from 'path';
 import sharp from 'sharp';
-import toIco from 'to-ico';
 
 const root = process.cwd();
 const publicDir = path.join(root, 'public');
@@ -19,6 +18,27 @@ const outPng = async (size, filename) => {
   console.log('Wrote', outPath);
 };
 
+// An ICO file is a header, a 16-byte entry per image, then the PNG data itself.
+const packIco = (images) => {
+  const header = Buffer.alloc(6 + images.length * 16);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(images.length, 4);
+
+  let offset = header.length;
+  images.forEach(({ size, data }, i) => {
+    const entry = 6 + i * 16;
+    header.writeUInt8(size, entry);
+    header.writeUInt8(size, entry + 1);
+    header.writeUInt16LE(1, entry + 4);
+    header.writeUInt16LE(32, entry + 6);
+    header.writeUInt32LE(data.length, entry + 8);
+    header.writeUInt32LE(offset, entry + 12);
+    offset += data.length;
+  });
+
+  return Buffer.concat([header, ...images.map(({ data }) => data)]);
+};
+
 const run = async () => {
   try {
     // Common web icon sizes
@@ -30,19 +50,12 @@ const run = async () => {
     await outPng(512, 'android-chrome-512x512.png');
 
     // Generate ICO from 16/32/48 PNGs using buffers
-    const icoPngs = [
-      path.join(publicDir, 'favicon-16x16.png'),
-      path.join(publicDir, 'favicon-32x32.png'),
-      path.join(publicDir, 'favicon-48x48.png'),
-    ];
+    const images = [16, 32, 48].map((size) => ({
+      size,
+      data: fs.readFileSync(path.join(publicDir, `favicon-${size}x${size}.png`)),
+    }));
 
-    // Ensure files exist and read as buffers
-    const buffers = icoPngs.map(p => {
-      if (!fs.existsSync(p)) throw new Error(`Expected generated PNG not found: ${p}`);
-      return fs.readFileSync(p);
-    });
-
-    const buf = await toIco(buffers);
+    const buf = packIco(images);
     fs.writeFileSync(path.join(publicDir, 'favicon.ico'), buf);
     console.log('Wrote', path.join(publicDir, 'favicon.ico'));
     console.log('All icons generated successfully.');

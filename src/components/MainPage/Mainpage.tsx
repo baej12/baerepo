@@ -247,7 +247,7 @@ const Mainpage: React.FC = () => {
     const parseResumeUrl = (payload: unknown): string | null => {
         if (typeof payload === 'string') {
             const trimmed = payload.trim();
-            return trimmed.startsWith('http://') || trimmed.startsWith('https://') ? trimmed : null;
+            return trimmed.startsWith('https://') ? trimmed : null;
         }
 
         if (payload && typeof payload === 'object') {
@@ -256,7 +256,7 @@ const Mainpage: React.FC = () => {
                 const value = record[key];
                 if (typeof value === 'string') {
                     const trimmed = value.trim();
-                    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+                    if (trimmed.startsWith('https://')) {
                         return trimmed;
                     }
                 }

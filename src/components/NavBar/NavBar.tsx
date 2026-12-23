@@ -12,7 +12,7 @@ export const NavBar = (props: INavBarProps) => {
   }, [props.items]);
 
   const redirect = (item: string) : any => {
-    window.open(item, "_blank");
+    window.open(item, "_blank", "noopener,noreferrer");
   };
 
   return (
