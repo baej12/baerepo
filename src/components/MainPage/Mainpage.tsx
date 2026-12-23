@@ -177,7 +177,8 @@ const getScrollOffset = () => {
     return header ? header.getBoundingClientRect().top : 0;
 };
 
-const scrollToSectionReference = (referenceEl: HTMLElement, behavior: ScrollBehavior) => {
+const scrollToSectionReference = (referenceEl: HTMLElement, requestedBehavior: ScrollBehavior) => {
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : requestedBehavior;
     const offset = getScrollOffset();
     const scrollContainer = getActiveScrollContainer();
 
