@@ -1,5 +1,6 @@
 import './Mainpage.css';
 import { ResumeAccess } from '../ResumeAccess/ResumeAccess';
+import { LocationMap } from '../LocationMap/LocationMap';
 import { AboutSection } from '../AboutSection/AboutSection';
 import { ContactSection } from '../ContactSection/ContactSection';
 import { ExperienceSection } from '../ExperienceSection/ExperienceSection';
@@ -510,12 +511,7 @@ const Mainpage: React.FC = () => {
                         </ul>
                 </nav>
 
-                <div className="route-links" aria-label="Other pages">
-                    <Link className="route-link history-route-link" to="/history">
-                        <span>Explore work history map</span>
-                        <span className="route-link-icon" aria-hidden="true">↗</span>
-                    </Link>
-                </div>
+                <LocationMap jobs={jobs} />
             </div>
         </div>
         <div className="right-side">

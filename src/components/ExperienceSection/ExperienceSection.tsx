@@ -13,26 +13,27 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ jobs }) =>
             <div className="experience-content">
                 {jobs.map((job) => (
                     <article key={job.id} className="job-item">
-                        <h3 className="job-company">{job.company}</h3>
-                        <h4 className="job-title">{job.title}</h4>
-                        <p className="job-period">{job.period}</p>
-                        {job.descriptionText && (
-                            <p className="job-description-text">{job.descriptionText}</p>
-                        )}
-                        {job.description.length > 0 && (
-                            <ul className="job-description">
-                                {job.description.map((item, idx) => (
-                                    <li key={idx}>{item}</li>
-                                ))}
-                            </ul>
-                        )}
-                        {job.skills.length > 0 && (
-                            <div className="job-skill-list">
-                                {job.skills.map((skill, idx) => (
-                                    <span key={idx} className="job-skill minimal">{skill}</span>
-                                ))}
-                            </div>
-                        )}
+                        <div className="job-when-where">
+                            <p>{job.period}</p>
+                            {job.location && <p>{job.location.city}, {job.location.state}</p>}
+                        </div>
+                        <div>
+                            <h3 className="job-company">{job.company}</h3>
+                            <h4 className="job-title">{job.title}</h4>
+                            {job.descriptionText && (
+                                <p className="job-description-text">{job.descriptionText}</p>
+                            )}
+                            {job.description.length > 0 && (
+                                <ul className="job-description">
+                                    {job.description.map((item, idx) => (
+                                        <li key={idx}>{item}</li>
+                                    ))}
+                                </ul>
+                            )}
+                            {job.skills.length > 0 && (
+                                <p className="skill-list">{job.skills.join(', ')}</p>
+                            )}
+                        </div>
                     </article>
                 ))}
                 <div className="resume-cta">
@@ -44,7 +45,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ jobs }) =>
                         onPointerDown={warmResumeCaptcha}
                         onTouchStart={warmResumeCaptcha}
                     >
-                        View Full Resume <span aria-hidden="true">&rarr;</span>
+                        View resume
                     </button>
                 </div>
             </div>
