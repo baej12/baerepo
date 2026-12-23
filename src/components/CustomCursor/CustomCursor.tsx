@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
 
+// Keep in sync with the media query that hides the native cursor in Mainpage.css.
+const CUSTOM_CURSOR_QUERY = '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+
 export const CustomCursor = () => {
     const cursorRef = useRef<HTMLDivElement>(null);
     const trailTimerRef = useRef<number>(0);
@@ -7,18 +10,19 @@ export const CustomCursor = () => {
 
     useEffect(() => {
         const cursor = cursorRef.current;
-        if (!cursor) return;
+        if (!cursor || !window.matchMedia(CUSTOM_CURSOR_QUERY).matches) return;
 
         let mouseX = 0;
         let mouseY = 0;
         let cursorX = 0;
         let cursorY = 0;
-        const isHistoryRoute = window.location.pathname === '/history';
+        let frameId = 0;
 
         const handleMouseMove = (e: MouseEvent) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
 
+            const isHistoryRoute = window.location.pathname === '/history';
             const target = e.target instanceof Element ? e.target : null;
             const isOverMap = !!target?.closest('.us-history-map');
             if (isOverMap) {
@@ -133,7 +137,7 @@ export const CustomCursor = () => {
             cursor.style.left = `${cursorX}px`;
             cursor.style.top = `${cursorY}px`;
             
-            requestAnimationFrame(animate);
+            frameId = requestAnimationFrame(animate);
         };
 
         document.addEventListener('mousemove', handleMouseMove);
@@ -144,6 +148,7 @@ export const CustomCursor = () => {
         animate();
 
         return () => {
+            cancelAnimationFrame(frameId);
             document.removeEventListener('mousemove', handleMouseMove);
             document.removeEventListener('mouseover', handleMouseOver);
             document.removeEventListener('mousedown', handleMouseDown);
@@ -155,5 +160,5 @@ export const CustomCursor = () => {
         };
     }, []);
 
-    return <div ref={cursorRef} className="custom-cursor" />;
+    return <div ref={cursorRef} className="custom-cursor cursor-hidden" />;
 };
