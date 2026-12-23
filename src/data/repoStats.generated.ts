@@ -15,11 +15,12 @@ export interface GeneratedRepoStats {
   htmlUrl: string;
   description: string | null;
   defaultBranch: string;
-  updatedAt: string | null;
   primaryLanguage: string | null;
   languages: string[];
   recentCommits: GeneratedRepoCommitStats[];
 }
+
+export const generatedAt = '2026-06-21';
 
 export const generatedRepoStats: GeneratedRepoStats[] = [
   {
@@ -27,7 +28,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/baerepo",
     "description": "This is the repository that hosts my website! ",
     "defaultBranch": "master",
-    "updatedAt": "2026-06-20T16:35:46Z",
     "primaryLanguage": "TypeScript",
     "languages": [
       "TypeScript",
@@ -67,7 +67,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/budget_it",
     "description": null,
     "defaultBranch": "main",
-    "updatedAt": "2026-02-28T21:06:36Z",
     "primaryLanguage": "JavaScript",
     "languages": [
       "JavaScript",
@@ -106,7 +105,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/leetcode",
     "description": "A repository containing all of my LeetCode solutions",
     "defaultBranch": "main",
-    "updatedAt": "2026-02-28T20:46:42Z",
     "primaryLanguage": "C++",
     "languages": [
       "C++",
@@ -146,7 +144,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/baej12",
     "description": "Config files for my GitHub profile.",
     "defaultBranch": "main",
-    "updatedAt": "2025-12-18T22:32:45Z",
     "primaryLanguage": null,
     "languages": [],
     "recentCommits": [
@@ -181,7 +178,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/play-dl",
     "description": "Mainly used for Discord js Bots to play music.",
     "defaultBranch": "main",
-    "updatedAt": "2025-10-05T00:06:26Z",
     "primaryLanguage": "TypeScript",
     "languages": [
       "TypeScript"
@@ -218,7 +214,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/loancalculator",
     "description": "Built a responsive loan calculator using React and TypeScript for quick financial insights. Enter loan amount, interest, and tenure to instantly compute monthly payments and total repayment, facilitating informed borrowing decisions.",
     "defaultBranch": "master",
-    "updatedAt": "2024-02-24T07:44:50Z",
     "primaryLanguage": "TypeScript",
     "languages": [
       "TypeScript",
@@ -241,7 +236,6 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     "htmlUrl": "https://github.com/baej12/jpacman",
     "description": "Pacman-inspired game, for teaching reengineering purposes. (>= v9.0.0)",
     "defaultBranch": "master",
-    "updatedAt": "2022-09-12T21:17:54Z",
     "primaryLanguage": null,
     "languages": [
       "Java",

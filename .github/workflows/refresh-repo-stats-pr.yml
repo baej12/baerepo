@@ -1,4 +1,4 @@
-name: Refresh Repo Stats PR
+name: Refresh Repo Stats
 
 on:
   schedule:
@@ -8,6 +8,7 @@ on:
 # The branch push and PR use REPO_STATS_TOKEN, so GITHUB_TOKEN only needs to read.
 permissions:
   contents: read
+  checks: read
 
 concurrency:
   group: repo-stats-refresh-pr
@@ -16,6 +17,7 @@ concurrency:
 jobs:
   refresh-repo-stats:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout
@@ -30,21 +32,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Detect generate script
-        id: detect-script
-        run: |
-          HAS_SCRIPT=$(node -e "const p=require('./package.json'); process.stdout.write(p.scripts && p.scripts['generate:repo-stats'] ? 'true' : 'false')")
-          echo "has_script=$HAS_SCRIPT" >> "$GITHUB_OUTPUT"
-
       - name: Generate repo stats
-        if: steps.detect-script.outputs.has_script == 'true'
         run: npm run generate:repo-stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ vars.GITHUB_USERNAME }}
 
       - name: Verify PR automation token
-        if: steps.detect-script.outputs.has_script == 'true'
         env:
           REPO_STATS_TOKEN: ${{ secrets.REPO_STATS_TOKEN }}
         run: |
@@ -55,24 +49,45 @@ jobs:
           fi
 
       - name: Create or update PR
-        if: steps.detect-script.outputs.has_script == 'true'
+        id: pr
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           token: ${{ secrets.REPO_STATS_TOKEN }}
           branch: automation/daily-repo-stats
-          delete-branch: false
+          add-paths: src/data/repoStats.generated.ts
           commit-message: "chore: refresh generated repo stats"
           title: "chore: refresh generated repo stats"
           body: |
-            Automated daily refresh of generated repo stats.
+            Automated refresh of the GitHub repository details shown on the site.
 
-            This workflow reuses a fixed branch so existing PRs are updated instead of creating duplicates.
+            This PR merges itself once the build and container checks pass.
           labels: |
             automation
             data-refresh
 
-      - name: Script missing notice
-        if: steps.detect-script.outputs.has_script != 'true'
+      # Branch rules require a PR and a passing build, so wait for the checks and then merge.
+      - name: Merge once checks pass
+        if: steps.pr.outputs.pull-request-number && steps.pr.outputs.pull-request-operation != 'closed'
+        env:
+          CHECKS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MERGE_TOKEN: ${{ secrets.REPO_STATS_TOKEN }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          SHA: ${{ steps.pr.outputs.pull-request-head-sha }}
         run: |
-          echo "No 'generate:repo-stats' script found in package.json."
-          echo "Add it to enable automated daily refresh PRs."
+          for attempt in $(seq 40); do
+            results=$(GH_TOKEN="$CHECKS_TOKEN" gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.name == "build (24.x)" or .name == "container") | .conclusion // "pending"] | sort | join(" ")')
+            echo "Checks: ${results:-not started}"
+            case "$results" in
+              "success success")
+                # Passing the commit makes GitHub refuse if the PR changed since the checks ran.
+                GH_TOKEN="$MERGE_TOKEN" gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=squash -f sha="$SHA" --jq .message
+                exit 0 ;;
+              *failure*|*cancelled*|*timed_out*)
+                echo "::error::Checks failed on PR #$PR, so it was not merged."
+                exit 1 ;;
+            esac
+            sleep 20
+          done
+          echo "::error::Checks on PR #$PR did not finish in time."
+          exit 1
