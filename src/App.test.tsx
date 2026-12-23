@@ -40,4 +40,5 @@ test('renders the history page', async () => {
   window.history.pushState({}, '', '/history');
   render(<App />);
   expect((await screen.findAllByRole('heading', {}, { timeout: 5000 })).length).toBeGreaterThan(0);
+  expect(document.title).toBe('Work History Map - Brandon Bae');
 });
