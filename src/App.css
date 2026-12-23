@@ -23,10 +23,6 @@
   z-index: 1;
 }
 
-.App > .seasonal-backdrop {
-  z-index: 0;
-}
-
 .App-route-shell {
   position: relative;
   width: 100%;
