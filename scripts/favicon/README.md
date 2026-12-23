@@ -1,41 +1,12 @@
-Replace `source.png` in this folder with your favicon image and generate the production icons.
+# Site icon
 
-Steps:
+A "B" followed by a typing cursor. There are two drawings:
 
-1. Save your source PNG into `scripts/favicon/source.png` (recommended: square, >= 512x512)
-2. Install the project dependencies:
+- `icon.svg`: used for every size except the smallest
+- `icon-16.svg`: drawn on a 16 by 16 grid so the browser tab icon stays sharp
 
-```bash
-npm install
-```
-
-3. Run the generator script:
+After editing either one, regenerate the images in `public/`:
 
 ```bash
 npm run generate:favicon
 ```
-
-This will create/overwrite:
-
-- `public/favicon-16x16.png`
-- `public/favicon-32x32.png`
-- `public/favicon-48x48.png`
-- `public/favicon.ico`
-- `public/apple-touch-icon.png`
-- `public/android-chrome-192x192.png`
-- `public/android-chrome-512x512.png`
-
-After running, refresh your dev server or rebuild the app so the new icons are picked up.
-
-If you'd rather use ImageMagick instead of Node tools, run this locally:
-
-```bash
-convert scripts/favicon/source.png -resize 16x16 public/favicon-16x16.png
-convert scripts/favicon/source.png -resize 32x32 public/favicon-32x32.png
-convert scripts/favicon/source.png -resize 48x48 public/favicon-48x48.png
-convert scripts/favicon/source.png -resize 180x180 public/apple-touch-icon.png
-convert scripts/favicon/source.png -resize 192x192 public/android-chrome-192x192.png
-convert scripts/favicon/source.png -resize 512x512 public/android-chrome-512x512.png
-png2ico public/favicon.ico public/favicon-16x16.png public/favicon-32x32.png public/favicon-48x48.png
-```
-
