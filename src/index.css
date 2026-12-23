@@ -1,11 +1,22 @@
+/* Colours follow a nautical chart: deep water, buff land, magenta for annotations. */
+:root {
+  --color-bg: #10292e;
+  --color-bg-raised: #17363c;
+  --color-land: #6e6a50;
+  --color-land-hover: #858060;
+  --color-text-primary: #f0dfb4;
+  --color-text-secondary: #d9e2de;
+  --color-text-muted: #9db3b0;
+  --color-line: rgba(217, 226, 222, 0.18);
+  --color-primary: #f07fb3;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Overpass Variable', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #0f172a;
+  background: var(--color-bg);
   overscroll-behavior: none;
 }
 
@@ -16,7 +27,7 @@ code {
 
 html {
   scroll-behavior: smooth;
-  background: #0f172a;
+  background: var(--color-bg);
   overscroll-behavior: none;
 }
 
@@ -29,4 +40,11 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+.skill-list {
+  margin: 0.75rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }

@@ -233,7 +233,9 @@ const US_CITIES: Array<{ name: string; coordinates: [number, number] }> = [
 ];
 
 export const WorkHistoryMap = () => {
-  const [activePin, setActivePin] = useState<MapPin | null>(null);
+  const [activePin, setActivePin] = useState<MapPin | null>(
+    () => buildJobPins(jobsData).find(pin => pin.jobs?.some(job => job.id === jobsData[0].id)) ?? null
+  );
   const [viewTransform, setViewTransform] = useState(INITIAL_VIEW_TRANSFORM);
   const [isDragging, setIsDragging] = useState(false);
   const [currentTime, setCurrentTime] = useState<Date>(() => new Date());
@@ -431,25 +433,12 @@ export const WorkHistoryMap = () => {
     [mapPins, projection]
   );
 
-  const jobPinCount = mapPins.filter(pin => pin.kind === 'job').length;
-  const customPinCount = mapPins.length - jobPinCount;
-  const selectedPinLabel = activePin?.title ?? 'None';
-  const selectedPinJobs = activePin?.jobs?.length ?? 0;
-
   const selectPinById = (pinId: string) => {
     const nextPin = mapPins.find(pin => pin.id === pinId);
     if (!nextPin) return;
 
     setActivePin(prev => (prev?.id === nextPin.id ? null : nextPin));
   };
-
-  const formatCoordinateLabel = (value: number, positiveHemisphere: string, negativeHemisphere: string) => {
-    const hemisphere = value >= 0 ? positiveHemisphere : negativeHemisphere;
-    return `${Math.abs(value).toFixed(1)}°${hemisphere}`;
-  };
-
-  const sunLongitude = formatCoordinateLabel(solarPoint[0], 'E', 'W');
-  const sunLatitude = formatCoordinateLabel(solarPoint[1], 'N', 'S');
 
   const cancelZoomAnimation = () => {
     if (zoomAnimationFrameRef.current !== null) {
@@ -840,7 +829,7 @@ export const WorkHistoryMap = () => {
         <div className="map-heading-group">
           <h1 className="section-heading">World Map</h1>
           <p className="map-subtitle">
-            Work locations plus any place I have visited or want to visit
+            The places in my work history
           </p>
         </div>
       </div>
@@ -865,13 +854,6 @@ export const WorkHistoryMap = () => {
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
           >
-            <defs>
-              <linearGradient id="history-map-marker-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#3b82f6" />
-                <stop offset="100%" stopColor="#8b5cf6" />
-              </linearGradient>
-            </defs>
-
             <g transform={`translate(${wrappedMapOrigin.x} ${wrappedMapOrigin.y})`}>
               <g transform={`scale(${viewTransform.zoom})`}>
                 {HORIZONTAL_REPEAT_OFFSETS.map(tileX => renderMapTile(tileX, 0))}
@@ -881,38 +863,10 @@ export const WorkHistoryMap = () => {
 
           <div className="map-footer">
             <div className="map-caption">
-              <span className="map-caption-dot" />
-              <span>Click a marker for details</span>
+              <span>The pale line is sunrise and sunset right now. Pick a marker for details.</span>
               <span className="map-utc-time">
                 {currentTime.getUTCHours().toString().padStart(2, '0')}
-                :{currentTime.getUTCMinutes().toString().padStart(2, '0')} UTC · {currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} local
-              </span>
-            </div>
-
-            <div className="map-meta-row" aria-label="Map status details">
-              <span className="map-meta-pill">
-                <span className="map-meta-label">Zoom</span>
-                <strong>{viewTransform.zoom.toFixed(2)}x</strong>
-              </span>
-              <span className="map-meta-pill">
-                <span className="map-meta-label">Markers</span>
-                <strong>{mapPins.length}</strong>
-              </span>
-              <span className="map-meta-pill">
-                <span className="map-meta-label">Work</span>
-                <strong>{jobPinCount}</strong>
-              </span>
-              <span className="map-meta-pill">
-                <span className="map-meta-label">Other</span>
-                <strong>{customPinCount}</strong>
-              </span>
-              <span className="map-meta-pill map-meta-pill--wide">
-                <span className="map-meta-label">Selected</span>
-                <strong>{selectedPinLabel}{selectedPinJobs > 1 ? ` (${selectedPinJobs} jobs)` : ''}</strong>
-              </span>
-              <span className="map-meta-pill map-meta-pill--wide">
-                <span className="map-meta-label">Sun position</span>
-                <strong>{sunLatitude} · {sunLongitude}</strong>
+                :{currentTime.getUTCMinutes().toString().padStart(2, '0')} UTC, {currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} local
               </span>
             </div>
           </div>
@@ -920,7 +874,7 @@ export const WorkHistoryMap = () => {
 
         <div className="history-right-column">
           <Link className="inline-home-link" to="/">
-            Home
+            Back to home
           </Link>
 
           <aside className="history-details-panel" aria-live="polite">
@@ -950,13 +904,7 @@ export const WorkHistoryMap = () => {
                           </ul>
                         )}
                         {job.skills.length > 0 && (
-                          <div className="popup-skills">
-                            {job.skills.map(skill => (
-                              <span key={skill} className="popup-skill-tag">
-                                {skill}
-                              </span>
-                            ))}
-                          </div>
+                          <p className="skill-list">{job.skills.join(', ')}</p>
                         )}
                       </div>
                     ))}
@@ -975,7 +923,7 @@ export const WorkHistoryMap = () => {
             ) : (
               <div className="history-details-empty">
                 <h3>Select a marker</h3>
-                <p>Click any marker on the map to see what I did there.</p>
+                <p>Pick any marker on the map for details.</p>
               </div>
             )}
           </aside>

@@ -209,7 +209,7 @@ export const ResumeAccess: React.FC<ResumeAccessProps> = ({ endpoint, onOpenChan
                 document.documentElement.classList.add('resume-captcha-open');
                 document.body.style.overflow = 'hidden';
                 document.documentElement.style.overflow = 'hidden';
-                themeColorMeta?.setAttribute('content', '#030712');
+                themeColorMeta?.setAttribute('content', '#10292e');
                 restorePageScrollPosition(resumeScrollPositionRef.current);
                 requestAnimationFrame(() => {
                     if (resumeScrollPositionRef.current) {
