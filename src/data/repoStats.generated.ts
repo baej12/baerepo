@@ -20,7 +20,7 @@ export interface GeneratedRepoStats {
   recentCommits: GeneratedRepoCommitStats[];
 }
 
-export const generatedAt = '2026-12-23';
+export const generatedAt = '2026-12-24';
 
 export const generatedRepoStats: GeneratedRepoStats[] = [
   {
@@ -37,28 +37,28 @@ export const generatedRepoStats: GeneratedRepoStats[] = [
     ],
     "recentCommits": [
       {
-        "sha": "af63428",
-        "message": "Move the seasonal effect into the home page map",
+        "sha": "24aede2",
+        "message": "Balance the two halves of the B in the site icon",
         "date": "2026-12-23",
-        "additions": 168,
-        "deletions": 656,
-        "changedFiles": 10
+        "additions": 1,
+        "deletions": 1,
+        "changedFiles": 7
       },
       {
-        "sha": "8d2c7b7",
-        "message": "Redesign around a nautical chart theme",
+        "sha": "2b18853",
+        "message": "Replace the site icon with a B and typing cursor",
         "date": "2026-12-23",
-        "additions": 499,
-        "deletions": 1178,
-        "changedFiles": 22
+        "additions": 19,
+        "deletions": 52,
+        "changedFiles": 13
       },
       {
-        "sha": "5b8c015",
-        "message": "Make the custom cursor follow the pointer exactly",
+        "sha": "27ae63a",
+        "message": "Publish repo stats automatically and fix the Vite config warning",
         "date": "2026-12-23",
-        "additions": 43,
-        "deletions": 226,
-        "changedFiles": 3
+        "additions": 114,
+        "deletions": 90,
+        "changedFiles": 5
       }
     ]
   },
