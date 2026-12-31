@@ -20,7 +20,7 @@ export interface GeneratedRepoStats {
   recentCommits: GeneratedRepoCommitStats[];
 }
 
-export const generatedAt = '2026-12-24';
+export const generatedAt = '2026-12-31';
 
 export const generatedRepoStats: GeneratedRepoStats[] = [
   {
